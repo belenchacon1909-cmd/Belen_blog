@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belén Chacón — Blog Misionero · Cru Ecuador</title>
+<meta name="description" content="Blog personal de Belén Chacón, misionera con Cru Ecuador. Testimonios, peticiones de oración y vida en el campus universitario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --paper:#F2EADC;--paper-2:#EAE0CE;--card:#F7F1E6;
+  --ink:#231C15;--ink-2:#574B3C;--ink-3:#8C7E6B;
+  --line:rgba(35,28,21,0.13);--line-2:rgba(35,28,21,0.07);
+  --terra:#BD4528;--terra-deep:#9A3319;
+  --berry:#8A2A47;--gold:#A9772A;--teal:#2C645C;
+  --shadow:0 24px 60px -28px rgba(35,28,21,0.45);
+}
+body{
+  font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:400;
+  background:var(--paper);color:var(--ink);line-height:1.65;
+  overflow-x:hidden;font-size:17px;letter-spacing:-0.005em;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0.5;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.serif{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto}
+::selection{background:var(--terra);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 32px;
+  background:rgba(242,234,220,0.88);backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid var(--line-2);gap:16px;
+}
+.nav-logo{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:600;font-size:20px;letter-spacing:-0.02em;white-space:nowrap}
+.nav-logo em{font-style:italic;color:var(--terra)}
+.nav-center{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nav-link{font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:30px;color:var(--ink-2);transition:background .18s,color .18s;cursor:pointer}
+.nav-link:hover,.nav-link.active{background:var(--ink);color:var(--paper)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-btn{
+  display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  padding:7px 12px;border-radius:30px;border:1px solid var(--line);
+  background:transparent;color:var(--ink-2);cursor:pointer;
+  transition:.18s;position:relative;
+}
+.lang-btn:hover{border-color:var(--ink);color:var(--ink)}
+.lang-dropdown{
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px;min-width:140px;box-shadow:var(--shadow);
+  display:none;flex-direction:column;gap:2px;z-index:300;
+}
+.lang-dropdown.open{display:flex}
+.lang-opt{
+  padding:8px 12px;border-radius:8px;font-size:13px;font-weight:500;
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+  transition:background .15s;
+}
+.lang-opt:hover{background:var(--paper-2)}
+.lang-opt.active{background:var(--terra);color:var(--paper)}
+.subscribe-btn{
+  background:var(--terra);color:var(--paper);font-size:13px;font-weight:700;
+  padding:9px 18px;border-radius:40px;border:none;cursor:pointer;
+  transition:transform .18s,background .18s;white-space:nowrap;
+}
+.subscribe-btn:hover{background:var(--terra-deep);transform:translateY(-1px)}
+
+/* ===== HERO BLOG ===== */
+.blog-hero{
+  padding:64px 32px 56px;
+  max-width:1120px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+}
+.blog-hero-txt .eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--terra);margin-bottom:20px;
+}
+.blog-hero-txt .eyebrow::before{content:'';width:22px;height:1.5px;background:var(--terra);display:inline-block}
+.blog-hero-txt h1{
+  font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:500;
+  font-size:clamp(38px,5vw,64px);line-height:1.0;letter-spacing:-0.03em;margin-bottom:18px;
+}
+.blog-hero-txt h1 em{font-style:italic;color:var(--terra)}
+.blog-hero-txt p{font-size:18px;color:var(--ink-2);line-height:1.65;max-width:44ch;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-subscribe{
+  background:var(--terra);color:var(--paper);font-size:15px;font-weight:700;
+  padding:13px 28px;border-radius:40px;border:none;cursor:pointer;
+  transition:transform .18s,background .18s;
+  box-shadow:0 12px 26px -12px rgba(189,69,40,0.6);
+}
+.btn-subscribe:hover{background:var(--terra-deep);transform:translateY(-2px)}
+.btn-support{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;color:var(--ink-2);
+  padding:12px 20px;border-radius:40px;border:1.5px solid var(--line);
+  transition:.18s;cursor:pointer;background:transparent;
+}
+.btn-support:hover{border-color:var(--ink);color:var(--ink)}
+.hero-photo-wrap{position:relative}
+.hero-photo{
+  aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow);background:var(--paper-2);
+  border:1px solid var(--line);
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.hero-badge{
+  position:absolute;left:-14px;bottom:26px;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;box-shadow:0 16px 34px -18px rgba(35,28,21,0.5);
+}
+.hero-badge .bn{font-family:'Fraunces',serif;font-weight:600;font-size:22px;line-height:1;color:var(--terra)}
+.hero-badge .bl{font-size:11px;letter-spacing:0.06em;color:var(--ink-3);text-transform:uppercase;margin-top:3px}
+
+/* ===== FILTERS ===== */
+.filters-bar{
+  padding:0 32px 32px;max-width:1120px;margin:0 auto;
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+}
+.filter-chip{
+  padding:8px 16px;border-radius:30px;font-size:13px;font-weight:600;
+  border:1.5px solid var(--line);background:transparent;color:var(--ink-2);
+  cursor:pointer;transition:.18s;
+}
+.filter-chip:hover{border-color:var(--ink);color:var(--ink)}
+.filter-chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ===== POSTS GRID ===== */
+.posts-section{padding:0 32px 80px;max-width:1120px;margin:0 auto}
+.posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+.post-card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;
+}
+.post-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.post-img{
+  width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--paper-2);position:relative;
+}
+.post-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.post-card:hover .post-img img{transform:scale(1.04)}
+.post-img video{width:100%;height:100%;object-fit:cover;display:block}
+.post-type-badge{
+  position:absolute;top:12px;left:12px;
+  font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:5px 10px;border-radius:20px;
+}
+.badge-testimonio{background:var(--berry);color:var(--paper)}
+.badge-oracion{background:var(--teal);color:var(--paper)}
+.badge-update{background:var(--gold);color:var(--paper)}
+.badge-reflexion{background:var(--terra);color:var(--paper)}
+.post-body{padding:22px 24px 24px}
+.post-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--ink-3);font-weight:500}
+.post-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
+.post-title{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:600;font-size:22px;letter-spacing:-0.02em;line-height:1.15;margin-bottom:10px}
+.post-excerpt{font-size:14.5px;color:var(--ink-2);line-height:1.65;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line-2);padding-top:14px}
+.reactions{display:flex;gap:6px}
+.react-btn{
+  display:flex;align-items:center;gap:5px;
+  font-size:13px;font-weight:600;color:var(--ink-3);
+  padding:5px 10px;border-radius:20px;border:1px solid var(--line);
+  background:transparent;cursor:pointer;transition:.18s;
+}
+.react-btn:hover{border-color:var(--ink);color:var(--ink);background:var(--paper-2)}
+.react-btn.reacted{background:var(--terra);color:var(--paper);border-color:var(--terra)}
+.read-more{font-size:13px;font-weight:700;color:var(--terra);display:flex;align-items:center;gap:4px}
+.read-more:hover{gap:8px}
+.read-more svg{transition:transform .2s}
+
+/* ===== POST MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(35,28,21,0.7);backdrop-filter:blur(4px);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:40px 20px;overflow-y:auto;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--card);border-radius:24px;max-width:760px;width:100%;
+  border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(35,28,21,0.5);
+  overflow:hidden;transform:translateY(30px);transition:transform .3s;
+}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-close{
+  position:absolute;top:16px;right:16px;z-index:10;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--line);
+  font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:.18s;
+}
+.modal-close:hover{background:var(--ink);color:var(--paper)}
+.modal-inner{position:relative}
+.modal-cover{width:100%;aspect-ratio:16/8;overflow:hidden;background:var(--paper-2)}
+.modal-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-cover video{width:100%;height:100%;object-fit:cover}
+.modal-content{padding:32px 36px 36px}
+.modal-eyebrow{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.modal-title{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(26px,4vw,38px);letter-spacing:-0.025em;line-height:1.1;margin-bottom:16px}
+.modal-body{font-size:16.5px;color:var(--ink-2);line-height:1.72}
+.modal-body p{margin-bottom:16px}
+.modal-body em{font-style:italic;color:var(--ink);font-weight:500}
+.modal-body .verse-pull{
+  border-left:3px solid var(--berry);padding-left:18px;margin:24px 0;
+  font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--ink);line-height:1.5;
+}
+.modal-body .verse-pull cite{display:block;font-family:'Hanken Grotesk',sans-serif;font-style:normal;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--berry);font-weight:600;margin-top:6px}
+.modal-reactions{
+  border-top:1px solid var(--line-2);padding-top:20px;margin-top:24px;
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.modal-reactions .react-btn{padding:8px 16px;font-size:14px}
+.comments-section{margin-top:28px;border-top:1px solid var(--line-2);padding-top:24px}
+.comments-title{font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:18px;letter-spacing:-0.02em}
+.comment-form{margin-bottom:24px}
+.comment-input{
+  width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--paper);font-family:'Hanken Grotesk',sans-serif;font-size:15px;
+  color:var(--ink);resize:vertical;min-height:80px;transition:border-color .18s;
+  margin-bottom:10px;
+}
+.comment-input:focus{outline:none;border-color:var(--terra)}
+.comment-name{
+  width:100%;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--paper);font-family:'Hanken Grotesk',sans-serif;font-size:15px;
+  color:var(--ink);transition:border-color .18s;margin-bottom:10px;
+}
+.comment-name:focus{outline:none;border-color:var(--terra)}
+.comment-submit{
+  background:var(--terra);color:var(--paper);font-size:14px;font-weight:700;
+  padding:10px 22px;border-radius:30px;border:none;cursor:pointer;
+  transition:.18s;
+}
+.comment-submit:hover{background:var(--terra-deep)}
+.comment-list{display:flex;flex-direction:column;gap:14px}
+.comment-item{
+  background:var(--paper);border:1px solid var(--line-2);border-radius:14px;padding:16px 18px;
+}
+.comment-item .cn{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:4px}
+.comment-item .ct{font-size:14px;color:var(--ink-2);line-height:1.6}
+.comment-item .cd{font-size:12px;color:var(--ink-3);margin-top:6px}
+
+/* ===== SUBSCRIBE MODAL ===== */
+.sub-modal{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(35,28,21,0.7);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.sub-modal.open{opacity:1;pointer-events:all}
+.sub-box{
+  background:var(--card);border-radius:24px;max-width:480px;width:100%;
+  border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(35,28,21,0.5);
+  padding:40px;position:relative;transform:translateY(20px);transition:transform .3s;
+}
+.sub-modal.open .sub-box{transform:translateY(0)}
+.sub-close{
+  position:absolute;top:14px;right:14px;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--paper-2);border:none;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:.18s;
+}
+.sub-close:hover{background:var(--ink);color:var(--paper)}
+.sub-box h2{font-family:'Fraunces',serif;font-weight:600;font-size:28px;letter-spacing:-0.025em;margin-bottom:8px}
+.sub-box p{font-size:15px;color:var(--ink-2);line-height:1.6;margin-bottom:24px}
+.sub-field{
+  width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--paper);font-family:'Hanken Grotesk',sans-serif;font-size:15px;
+  color:var(--ink);transition:border-color .18s;margin-bottom:10px;
+}
+.sub-field:focus{outline:none;border-color:var(--terra)}
+.sub-submit{
+  width:100%;background:var(--terra);color:var(--paper);font-size:15px;font-weight:700;
+  padding:13px;border-radius:40px;border:none;cursor:pointer;
+  transition:.18s;margin-top:4px;
+}
+.sub-submit:hover{background:var(--terra-deep)}
+.sub-note{font-size:12px;color:var(--ink-3);text-align:center;margin-top:12px;line-height:1.5}
+
+/* ===== SUPPORT BAND ===== */
+.support-band{
+  background:var(--ink);color:var(--paper);
+  padding:56px 32px;text-align:center;
+}
+.support-band h2{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:500;font-size:clamp(28px,4vw,44px);letter-spacing:-0.025em;margin-bottom:12px;max-width:20ch;margin-left:auto;margin-right:auto}
+.support-band h2 em{font-style:italic;color:var(--terra)}
+.support-band p{font-size:16px;color:rgba(242,234,220,0.7);max-width:44ch;margin:0 auto 28px}
+.support-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-support-main{
+  background:var(--terra);color:var(--paper);font-size:15px;font-weight:700;
+  padding:14px 30px;border-radius:40px;border:none;cursor:pointer;
+  transition:.18s;box-shadow:0 12px 26px -12px rgba(189,69,40,0.7);
+}
+.btn-support-main:hover{background:var(--terra-deep);transform:translateY(-2px)}
+.btn-support-ghost{
+  background:transparent;color:rgba(242,234,220,0.85);font-size:15px;font-weight:600;
+  padding:14px 30px;border-radius:40px;border:1.5px solid rgba(242,234,220,0.3);cursor:pointer;
+  transition:.18s;
+}
+.btn-support-ghost:hover{border-color:rgba(242,234,220,0.8);color:var(--paper)}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--paper-2);border-top:1px solid var(--line);
+  padding:40px 32px;
+}
+.footer-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.footer-logo{font-family:'Fraunces',serif;font-weight:600;font-size:20px;letter-spacing:-0.02em;margin-bottom:10px}
+.footer-logo em{font-style:italic;color:var(--terra)}
+.footer-desc{font-size:13.5px;color:var(--ink-3);line-height:1.65;max-width:26ch}
+.footer-col h4{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin-bottom:14px}
+.footer-col a,.footer-col span{display:block;font-size:14px;color:var(--ink-2);margin-bottom:8px;transition:color .18s;cursor:pointer}
+.footer-col a:hover,.footer-col span:hover{color:var(--terra)}
+.footer-bottom{
+  max-width:1120px;margin:28px auto 0;
+  border-top:1px solid var(--line-2);padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  font-size:12.5px;color:var(--ink-3);
+}
+.contact-link{color:var(--terra);font-weight:600}
+.contact-link:hover{color:var(--terra-deep)}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--ink);color:var(--paper);
+  padding:12px 24px;border-radius:40px;font-size:14px;font-weight:600;
+  box-shadow:var(--shadow);z-index:999;transition:transform .3s;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ===== EMPTY STATE ===== */
+.empty-state{text-align:center;padding:60px 20px;color:var(--ink-3)}
+.empty-state p{font-size:16px;margin-top:8px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav{padding:12px 20px}
+  .nav-center{display:none}
+  .blog-hero{grid-template-columns:1fr;padding:40px 20px 32px;gap:28px}
+  .filters-bar{padding:0 20px 24px}
+  .posts-section{padding:0 20px 60px}
+  .footer-inner{grid-template-columns:1fr}
+  .modal-content{padding:24px}
+  footer{padding:32px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo serif">Belén <em>Chacón</em></div>
+  <div class="nav-center">
+    <span class="nav-link active" onclick="filterPosts('all')" data-t='{"es":"Todo","en":"All","fr":"Tout","ko":"전체"}'></span>
+    <span class="nav-link" onclick="filterPosts('testimonio')" data-t='{"es":"Testimonios","en":"Testimonies","fr":"Témoignages","ko":"간증"}'></span>
+    <span class="nav-link" onclick="filterPosts('oracion')" data-t='{"es":"Oración","en":"Prayer","fr":"Prière","ko":"기도"}'></span>
+    <span class="nav-link" onclick="filterPosts('update')" data-t='{"es":"Noticias","en":"Updates","fr":"Nouvelles","ko":"소식"}'></span>
+    <span class="nav-link" onclick="filterPosts('reflexion')" data-t='{"es":"Reflexiones","en":"Reflections","fr":"Réflexions","ko":"묵상"}'></span>
+  </div>
+  <div class="nav-right">
+    <div style="position:relative">
+      <button class="lang-btn" onclick="toggleLang(event)">
+        <span id="current-lang-icon">🌐</span>
+        <span id="current-lang-label">ES</span>
+        <span style="font-size:10px">▾</span>
+      </button>
+      <div class="lang-dropdown" id="lang-dropdown">
+        <div class="lang-opt active" onclick="setLang('es')">🇪🇨 Español</div>
+        <div class="lang-opt" onclick="setLang('en')">🇺🇸 English</div>
+        <div class="lang-opt" onclick="setLang('fr')">🇫🇷 Français</div>
+        <div class="lang-opt" onclick="setLang('ko')">🇰🇷 한국어</div>
+      </div>
+    </div>
+    <button class="subscribe-btn" onclick="openSubscribe()" data-t='{"es":"Suscribirse","en":"Subscribe","fr":"S'abonner","ko":"구독하기"}'></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="blog-hero">
+  <div class="blog-hero-txt">
+    <div class="eyebrow" data-t='{"es":"Misionera · Cru Ecuador · Ministerio universitario","en":"Missionary · Cru Ecuador · Campus Ministry","fr":"Missionnaire · Cru Équateur · Ministère universitaire","ko":"선교사 · Cru 에콰도르 · 캠퍼스 사역"}'></div>
+    <h1 class="serif" data-t='{"es":"Desde los <em>campus</em> del Ecuador","en":"From the <em>campuses</em> of Ecuador","fr":"Des <em>campus</em> d'Équateur","ko":"에콰도르 <em>캠퍼스</em>에서"}'></h1>
+    <p data-t='{"es":"Aquí comparto lo que pasa en el campus — testimonios, peticiones de oración, reflexiones y momentos reales del ministerio. Gracias por ser parte.","en":"Here I share what happens on campus — testimonies, prayer requests, reflections and real ministry moments. Thank you for being part.","fr":"Je partage ici ce qui se passe sur le campus — témoignages, demandes de prière, réflexions et moments réels du ministère.","ko":"캠퍼스에서 일어나는 일들을 나눕니다 — 간증, 기도 요청, 묵상, 그리고 실제 사역의 순간들."}'></p>
+    <div class="hero-actions">
+      <button class="btn-subscribe" onclick="openSubscribe()" data-t='{"es":"📬 Recibir actualizaciones","en":"📬 Get updates","fr":"📬 Recevoir les mises à jour","ko":"📬 업데이트 받기"}'></button>
+      <a href="https://give.cru.org/1273621?modal=give-gift&d=1273621" target="_blank" rel="noopener" class="btn-support" data-t='{"es":"Apoyar a Belén →","en":"Support Belén →","fr":"Soutenir Belén →","ko":"벨렌 후원하기 →"}'></a>
+    </div>
+  </div>
+  <div class="hero-photo-wrap">
+    <div class="hero-photo">
+      <img src="img/00.jpg" alt="Belén Chacón">
+    </div>
+    <div class="hero-badge">
+      <div class="bn serif">Cru</div>
+      <div class="bl" data-t='{"es":"Ecuador · 2024","en":"Ecuador · 2024","fr":"Équateur · 2024","ko":"에콰도르 · 2024"}'></div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER CHIPS -->
+<div class="filters-bar">
+  <button class="filter-chip active" onclick="filterPosts('all')" data-filter="all" data-t='{"es":"✦ Todo","en":"✦ All","fr":"✦ Tout","ko":"✦ 전체"}'></button>
+  <button class="filter-chip" onclick="filterPosts('testimonio')" data-filter="testimonio" data-t='{"es":"Testimonio","en":"Testimony","fr":"Témoignage","ko":"간증"}'></button>
+  <button class="filter-chip" onclick="filterPosts('oracion')" data-filter="oracion" data-t='{"es":"🙏 Oración","en":"🙏 Prayer","fr":"🙏 Prière","ko":"🙏 기도"}'></button>
+  <button class="filter-chip" onclick="filterPosts('update')" data-filter="update" data-t='{"es":"📍 Noticias","en":"📍 Updates","fr":"📍 Nouvelles","ko":"📍 소식"}'></button>
+  <button class="filter-chip" onclick="filterPosts('reflexion')" data-filter="reflexion" data-t='{"es":"✝ Reflexiones","en":"✝ Reflections","fr":"✝ Réflexions","ko":"✝ 묵상"}'></button>
+</div>
+
+<!-- POSTS GRID -->
+<div class="posts-section">
+  <div class="posts-grid" id="posts-grid"></div>
+  <div class="empty-state" id="empty-state" style="display:none">
+    <p data-t='{"es":"No hay publicaciones en esta categoría aún.","en":"No posts in this category yet.","fr":"Pas de publications dans cette catégorie.","ko":"이 카테고리에 아직 게시물이 없습니다."}'></p>
+  </div>
+</div>
+
+<!-- SUPPORT BAND -->
+<div class="support-band">
+  <h2 class="serif" data-t='{"es":"¿Quieres ser parte de esta <em>misión?</em>","en":"Want to be part of this <em>mission?</em>","fr":"Vous voulez faire partie de cette <em>mission?</em>","ko":"이 <em>사역</em>에 동참하시겠어요?"}'></h2>
+  <p data-t='{"es":"Los misioneros de Cru avanzamos gracias a personas que eligen ser parte. Tu apoyo — financiero o en oración — hace posible el ministerio en los campus.","en":"Cru missionaries move forward thanks to people who choose to be part. Your support — financial or in prayer — makes campus ministry possible.","fr":"Les missionnaires Cru avancent grâce à des personnes qui choisissent de participer. Votre soutien — financier ou en prière — rend le ministère possible.","ko":"Cru 선교사들은 동참하기로 선택한 사람들 덕분에 나아갑니다. 재정적 또는 기도로 드리는 지원이 캠퍼스 사역을 가능하게 합니다."}'></p>
+  <div class="support-btns">
+    <a href="https://give.cru.org/1273621?modal=give-gift&d=1273621" target="_blank" rel="noopener">
+      <button class="btn-support-main" data-t='{"es":"Apoyar financieramente →","en":"Give financially →","fr":"Soutenir financièrement →","ko":"재정 후원하기 →"}'></button>
+    </a>
+    <button class="btn-support-ghost" onclick="openSubscribe()" data-t='{"es":"Unirme en oración","en":"Join in prayer","fr":"Rejoindre en prière","ko":"기도로 함께하기"}'></button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo serif">Belén <em>Chacón</em></div>
+      <p class="footer-desc" data-t='{"es":"Misionera con Cru Ecuador. Sirviendo en los campus universitarios del Ecuador desde 2023.","en":"Missionary with Cru Ecuador. Serving on university campuses in Ecuador since 2023.","fr":"Missionnaire avec Cru Équateur. Au service des campus universitaires depuis 2023.","ko":"Cru 에콰도르 선교사. 2023년부터 에콰도르 대학 캠퍼스에서 사역 중."}'></p>
+    </div>
+    <div class="footer-col">
+      <h4 data-t='{"es":"ENLACES","en":"LINKS","fr":"LIENS","ko":"링크"}'></h4>
+      <a href="https://www.cru.org/ec/es.html" target="_blank" rel="noopener">Cru Ecuador</a>
+      <a href="https://www.cru.org" target="_blank" rel="noopener">Cru Internacional</a>
+      <a href="https://give.cru.org/1273621?modal=give-gift&d=1273621" target="_blank" rel="noopener" data-t='{"es":"Apoyar a Belén","en":"Support Belén","fr":"Soutenir Belén","ko":"벨렌 후원하기"}'></a>
+      <span onclick="openSubscribe()" data-t='{"es":"Suscribirse al blog","en":"Subscribe to blog","fr":"S'abonner au blog","ko":"블로그 구독하기"}'></span>
+    </div>
+    <div class="footer-col">
+      <h4 data-t='{"es":"CONTACTO","en":"CONTACT","fr":"CONTACT","ko":"연락처"}'></h4>
+      <a href="mailto:belen.chacon@cru.org" class="contact-link">belen.chacon@cru.org</a>
+      <span data-t='{"es":"Ecuador · Ministerio universitario","en":"Ecuador · Campus Ministry","fr":"Équateur · Ministère universitaire","ko":"에콰도르 · 캠퍼스 사역"}'></span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-t='{"es":"© 2025 Belén Chacón · Cru Ecuador","en":"© 2025 Belén Chacón · Cru Ecuador","fr":"© 2025 Belén Chacón · Cru Équateur","ko":"© 2025 벨렌 차콘 · Cru 에콰도르"}'></span>
+    <span data-t='{"es":"Hecho con ❤️ y mucha oración","en":"Made with ❤️ and lots of prayer","fr":"Fait avec ❤️ et beaucoup de prière","ko":"❤️ 와 많은 기도로 만들었습니다"}'></span>
+  </div>
+</footer>
+
+<!-- POST MODAL -->
+<div class="modal-overlay" id="post-modal" onclick="closePostModal(event)">
+  <div class="modal">
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closePostModalDirect()">✕</button>
+      <div class="modal-cover" id="modal-cover"></div>
+      <div class="modal-content">
+        <div class="modal-eyebrow" id="modal-eyebrow"></div>
+        <h2 class="modal-title serif" id="modal-title"></h2>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-reactions" id="modal-reactions"></div>
+        <div class="comments-section">
+          <h3 class="comments-title serif" id="comments-title-txt">Palabras de ánimo</h3>
+          <div class="comment-form">
+            <input class="comment-name" id="comment-name" placeholder="Tu nombre" type="text">
+            <textarea class="comment-input" id="comment-text" placeholder="Escribe un mensaje de ánimo, pregunta o reflexión..."></textarea>
+            <button class="comment-submit" onclick="submitComment()" id="comment-btn">Enviar →</button>
+          </div>
+          <div class="comment-list" id="comment-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBSCRIBE MODAL -->
+<div class="sub-modal" id="sub-modal" onclick="closeSubModal(event)">
+  <div class="sub-box">
+    <button class="sub-close" onclick="closeSubModalDirect()">✕</button>
+    <h2 class="serif" id="sub-title">Únete al círculo</h2>
+    <p id="sub-desc">Recibe cada publicación directo en tu correo. Testimonios, peticiones de oración y novedades del campus — cuando Belén los suba.</p>
+    <input class="sub-field" id="sub-name" placeholder="Tu nombre" type="text">
+    <input class="sub-field" id="sub-email" placeholder="tu@correo.com" type="email">
+    <button class="sub-submit" onclick="submitSubscribe()" id="sub-btn">Suscribirme →</button>
+    <p class="sub-note" id="sub-note">Tu solicitud llegará a Belén, quien te dará acceso. Es un blog privado y cercano.</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== TRANSLATIONS =====
+const T = {
+  es: {
+    navAll:"Todo", navTestimony:"Testimonios", navPrayer:"Oración", navUpdates:"Noticias", navReflections:"Reflexiones",
+    readMore:"Leer →", reactions:["🙏 Orando","✨ Me sorprende","❤️ Me mueve"],
+    commentsTitle:"Palabras de ánimo", commentPlaceholder:"Escribe un mensaje de ánimo, pregunta o reflexión...",
+    namePlaceholder:"Tu nombre", submitComment:"Enviar →",
+    subTitle:"Únete al círculo",
+    subDesc:"Recibe cada publicación directo en tu correo. Tu solicitud llegará a Belén para ser aprobada.",
+    subNote:"Blog privado y cercano. Solo personas aprobadas por Belén.",
+    subBtn:"Suscribirme →", subNamePh:"Tu nombre", subEmailPh:"tu@correo.com",
+    toastSubscribe:"¡Gracias! Belén revisará tu solicitud pronto 🙏",
+    toastComment:"¡Enviado! Gracias por tus palabras de ánimo 💛",
+    toastReact:"¡Gracias por tu reacción! 🙏",
+    badgeTestimonio:"Testimonio", badgeOracion:"Oración", badgeUpdate:"Noticias", badgeReflexion:"Reflexión",
+    by:"Por Belén Chacón", noPostsMsg:"No hay publicaciones en esta categoría aún.",
+  },
+  en: {
+    navAll:"All", navTestimony:"Testimonies", navPrayer:"Prayer", navUpdates:"Updates", navReflections:"Reflections",
+    readMore:"Read →", reactions:["🙏 Praying","✨ Amazed","❤️ Moved"],
+    commentsTitle:"Words of encouragement", commentPlaceholder:"Write a message of encouragement, question or reflection...",
+    namePlaceholder:"Your name", submitComment:"Send →",
+    subTitle:"Join the circle",
+    subDesc:"Get every post directly in your inbox. Your request will reach Belén for approval.",
+    subNote:"Private and close-knit blog. Only people approved by Belén.",
+    subBtn:"Subscribe →", subNamePh:"Your name", subEmailPh:"your@email.com",
+    toastSubscribe:"Thank you! Belén will review your request soon 🙏",
+    toastComment:"Sent! Thank you for your encouraging words 💛",
+    toastReact:"Thank you for your reaction! 🙏",
+    badgeTestimonio:"Testimony", badgeOracion:"Prayer", badgeUpdate:"Update", badgeReflexion:"Reflection",
+    by:"By Belén Chacón", noPostsMsg:"No posts in this category yet.",
+  },
+  fr: {
+    navAll:"Tout", navTestimony:"Témoignages", navPrayer:"Prière", navUpdates:"Nouvelles", navReflections:"Réflexions",
+    readMore:"Lire →", reactions:["🙏 Je prie","✨ Étonné(e)","❤️ Touché(e)"],
+    commentsTitle:"Paroles d'encouragement", commentPlaceholder:"Écrivez un message d'encouragement, une question ou une réflexion...",
+    namePlaceholder:"Votre nom", submitComment:"Envoyer →",
+    subTitle:"Rejoignez le cercle",
+    subDesc:"Recevez chaque publication dans votre boîte mail. Votre demande parviendra à Belén pour approbation.",
+    subNote:"Blog privé et intime. Uniquement les personnes approuvées par Belén.",
+    subBtn:"S'abonner →", subNamePh:"Votre nom", subEmailPh:"votre@email.com",
+    toastSubscribe:"Merci ! Belén examinera votre demande bientôt 🙏",
+    toastComment:"Envoyé ! Merci pour vos paroles d'encouragement 💛",
+    toastReact:"Merci pour votre réaction ! 🙏",
+    badgeTestimonio:"Témoignage", badgeOracion:"Prière", badgeUpdate:"Nouvelles", badgeReflexion:"Réflexion",
+    by:"Par Belén Chacón", noPostsMsg:"Pas de publications dans cette catégorie.",
+  },
+  ko: {
+    navAll:"전체", navTestimony:"간증", navPrayer:"기도", navUpdates:"소식", navReflections:"묵상",
+    readMore:"읽기 →", reactions:["🙏 기도중","✨ 놀라워요","❤️ 감동받았어요"],
+    commentsTitle:"격려의 말씀", commentPlaceholder:"격려 메시지, 질문 또는 묵상을 써주세요...",
+    namePlaceholder:"이름", submitComment:"보내기 →",
+    subTitle:"서클에 참여하세요",
+    subDesc:"모든 게시물을 이메일로 받으세요. 요청이 벨렌에게 전달되어 승인됩니다.",
+    subNote:"비공개 친밀 블로그. 벨렌이 승인한 분들만 이용 가능합니다.",
+    subBtn:"구독하기 →", subNamePh:"이름", subEmailPh:"이메일@주소.com",
+    toastSubscribe:"감사합니다! 벨렌이 곧 요청을 검토할 거예요 🙏",
+    toastComment:"보냈습니다! 격려의 말씀 감사합니다 💛",
+    toastReact:"반응해 주셔서 감사합니다! 🙏",
+    badgeTestimonio:"간증", badgeOracion:"기도", badgeUpdate:"소식", badgeReflexion:"묵상",
+    by:"벨렌 차콘 작성", noPostsMsg:"이 카테고리에 아직 게시물이 없습니다.",
+  }
+};
+
+// ===== BLOG POSTS DATA =====
+// This is where posts are stored. In a real deployment this would be a database.
+// For now we use localStorage so Belén can add posts and they persist.
+let posts = JSON.parse(localStorage.getItem('belen_posts') || 'null');
+if(!posts) {
+  posts = [
+    {
+      id:1,
+      date:"2025-05-28",
+      category:"testimonio",
+      image:"img/05.jpg",
+      title:{
+        es:"Cuando Dios habla en una conversación de campus",
+        en:"When God speaks in a campus conversation",
+        fr:"Quand Dieu parle dans une conversation de campus",
+        ko:"캠퍼스 대화에서 하나님이 말씀하실 때"
+      },
+      excerpt:{
+        es:"Esa tarde estaba caminando por el campus de la Católica cuando una estudiante me detuvo. Tenía cara de quien carga algo pesado. Me preguntó si podíamos hablar...",
+        en:"That afternoon I was walking through the Catholic University campus when a student stopped me. She had the face of someone carrying something heavy. She asked if we could talk...",
+        fr:"Cet après-midi je marchais sur le campus de l'université quand une étudiante m'a arrêtée. Elle avait le visage de quelqu'un qui porte quelque chose de lourd...",
+        ko:"그날 오후 카톨릭 대학교 캠퍼스를 걷고 있을 때 한 학생이 저를 멈췄습니다. 무거운 것을 짊어진 사람의 얼굴이었어요. 이야기할 수 있냐고 물었습니다..."
+      },
+      body:{
+        es:`<p>Esa tarde estaba caminando por el campus de la Católica cuando una estudiante me detuvo. Tenía cara de quien carga algo pesado. Me preguntó si podíamos hablar y nos sentamos en el pasto.</p>
+<p>Se llamaba Daniela. Estaba en su tercer año de medicina y llevaba meses preguntándose si Dios existía de verdad, si le importaba algo de su vida. Me dijo que había visto mi perfil en Instagram y que algo le hizo acercarse ese día.</p>
+<div class="verse-pull">"Yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta, entraré a él."<cite>Apocalipsis 3:20</cite></div>
+<p>Pasamos más de dos horas hablando. Le conté mi historia, le hablé de cómo Dios me encontró a mí cuando yo tampoco lo buscaba. Al final de la conversación, Daniela oró por primera vez en muchos años.</p>
+<p>Esto es lo que hace el ministerio universitario. Personas como Daniela están por todos lados en los campus — buscando, cargando preguntas. Y nosotros estamos ahí para caminar con ellas. <em>Gracias por hacer posible que yo esté en el campus.</em></p>`,
+        en:`<p>That afternoon I was walking through the Catholic University campus when a student stopped me. She had the face of someone carrying something heavy. She asked if we could talk and we sat on the grass.</p>
+<p>Her name was Daniela. She was in her third year of medicine and had been wondering for months whether God really existed, whether He cared about her life at all.</p>
+<div class="verse-pull">"Behold, I stand at the door and knock. If anyone hears my voice and opens the door, I will come in to him."<cite>Revelation 3:20</cite></div>
+<p>We spent over two hours talking. I shared my story, told her how God found me when I wasn't even looking for Him. At the end of the conversation, Daniela prayed for the first time in many years.</p>
+<p>This is what campus ministry does. People like Daniela are everywhere on campuses — searching, carrying questions. And we are there to walk with them. <em>Thank you for making it possible for me to be on campus.</em></p>`,
+        fr:`<p>Cet après-midi je marchais sur le campus quand une étudiante m'a arrêtée. Elle s'appelait Daniela. Elle était en troisième année de médecine et se demandait depuis des mois si Dieu existait vraiment.</p>
+<div class="verse-pull">"Voici, je me tiens à la porte, et je frappe. Si quelqu'un entend ma voix et ouvre la porte, j'entrerai chez lui."<cite>Apocalypse 3:20</cite></div>
+<p>Nous avons passé plus de deux heures à parler. À la fin de la conversation, Daniela a prié pour la première fois depuis de nombreuses années. <em>Merci de rendre possible ma présence sur le campus.</em></p>`,
+        ko:`<p>그날 오후 카톨릭 대학교 캠퍼스를 걷고 있을 때 다니엘라라는 학생이 저를 멈췄습니다. 의대 3학년이었고 몇 달째 하나님이 정말 존재하는지 궁금해하고 있었습니다.</p>
+<div class="verse-pull">"볼지어다 내가 문 밖에 서서 두드리노니 누구든지 내 음성을 듣고 문을 열면 내가 그에게로 들어가"<cite>요한계시록 3:20</cite></div>
+<p>우리는 두 시간 이상 대화했습니다. 대화가 끝날 무렵 다니엘라는 수년 만에 처음으로 기도했습니다. <em>제가 캠퍼스에 있을 수 있도록 해주셔서 감사합니다.</em></p>`
+      },
+      reactions:{heart:12, surprised:8, pray:34},
+      comments:[
+        {name:"María José",text:"Belén, lloré leyendo esto. Gracias por compartir. Orando por Daniela 🙏",date:"2025-05-29"},
+        {name:"Pastor Kim",text:"This is beautiful. Praying for the campuses of Ecuador!",date:"2025-05-29"}
+      ]
+    },
+    {
+      id:2,
+      date:"2025-05-15",
+      category:"oracion",
+      image:"img/07.jpg",
+      title:{
+        es:"Petición de oración: semanas de exámenes",
+        en:"Prayer request: exam weeks",
+        fr:"Demande de prière : semaines d'examens",
+        ko:"기도 요청: 시험 기간"
+      },
+      excerpt:{
+        es:"Se vienen semanas fuertes en los campus. Los exámenes finales crean mucha presión y muchos estudiantes están al límite. Necesito tu oración específica por tres cosas...",
+        en:"Heavy weeks are coming on campus. Final exams create a lot of pressure and many students are at their limit. I need your specific prayer for three things...",
+        fr:"Des semaines difficiles arrivent sur le campus. Les examens finaux créent beaucoup de pression et de nombreux étudiants sont à leur limite...",
+        ko:"캠퍼스에 힘든 주간이 다가옵니다. 기말고사가 많은 압박을 만들고 많은 학생들이 한계에 달해있습니다..."
+      },
+      body:{
+        es:`<p>Se vienen semanas fuertes en los campus. Los exámenes finales crean una presión enorme y muchos estudiantes están al límite emocionalmente. Es un momento crucial para el ministerio.</p>
+<p><strong>Necesito tu oración específica por tres cosas:</strong></p>
+<p>1. <em>Los estudiantes en discipulado</em> — hay 8 estudiantes con los que caminamos de cerca este semestre. Que puedan rendir bien en sus exámenes y que la presión no los aleje de la fe sino que los acerque.</p>
+<p>2. <em>Las conversaciones abiertas</em> — en épocas de estrés, muchos estudiantes hacen preguntas existenciales. Que Dios me dé sabiduría para estar presente y responder bien.</p>
+<p>3. <em>Mi propio descanso</em> — también soy humana. Que pueda descansar bien y estar disponible sin quemarme.</p>
+<div class="verse-pull">"Echa tu carga sobre el Señor, y él te sustentará; no dejará para siempre caído al justo."<cite>Salmos 55:22</cite></div>
+<p>Gracias por orar. Cada vez que lo hacen, lo siento. No están lejos — están en esto conmigo.</p>`,
+        en:`<p>Heavy weeks are coming on campus. Final exams create enormous pressure and many students are emotionally at their limit. It's a crucial moment for ministry.</p>
+<p><strong>I need your specific prayer for three things:</strong></p>
+<p>1. <em>Students in discipleship</em> — there are 8 students we've been walking closely with this semester.</p>
+<p>2. <em>Open conversations</em> — in times of stress, many students ask existential questions. That God gives me wisdom to be present and respond well.</p>
+<p>3. <em>My own rest</em> — I'm human too. That I can rest well and be available without burning out.</p>
+<div class="verse-pull">"Cast your burden on the Lord, and he will sustain you; he will never permit the righteous to be moved."<cite>Psalm 55:22</cite></div>
+<p>Thank you for praying. Every time you do, I feel it. You are not far away — you are in this with me.</p>`,
+        fr:`<p>Des semaines difficiles arrivent sur le campus. Les examens finaux créent une pression énorme. C'est un moment crucial pour le ministère.</p>
+<div class="verse-pull">"Jette ton fardeau sur l'Éternel, et il te soutiendra."<cite>Psaumes 55:22</cite></div>
+<p>Merci de prier. Chaque fois que vous le faites, je le sens. Vous n'êtes pas loin — vous êtes dans ceci avec moi.</p>`,
+        ko:`<p>캠퍼스에 힘든 주간이 다가옵니다. 기말고사가 엄청난 압박을 만들고 많은 학생들이 감정적으로 한계에 달해있습니다.</p>
+<div class="verse-pull">"네 짐을 여호와께 맡기라 그가 너를 붙드시고 의인의 요동함을 영원히 허락하지 아니하시리로다"<cite>시편 55:22</cite></div>
+<p>기도해 주셔서 감사합니다. 기도하실 때마다 느낍니다. 멀리 계신 게 아니에요 — 저와 함께 이 안에 계십니다.</p>`
+      },
+      reactions:{heart:24, surprised:3, pray:67},
+      comments:[
+        {name:"Familia Rodríguez","text":"Orando por cada uno de esos 8 estudiantes por nombre! 🙏",date:"2025-05-16"},
+        {name:"James & Sarah","text":"Praying daily for you Belén! Your ministry is so important.",date:"2025-05-16"}
+      ]
+    },
+    {
+      id:3,
+      date:"2025-05-03",
+      category:"update",
+      image:"img/09.jpg",
+      title:{
+        es:"Abril en el campus: lo que pasó",
+        en:"April on campus: what happened",
+        fr:"Avril sur le campus : ce qui s'est passé",
+        ko:"캠퍼스의 4월: 일어난 일들"
+      },
+      excerpt:{
+        es:"Fue un mes de muchos movimientos. Tuvimos nuestro primer evento de evangelismo abierto, dos estudiantes entregaron sus vidas a Cristo y lanzamos un nuevo grupo pequeño. Te cuento todo...",
+        en:"It was a month of many movements. We had our first open evangelism event, two students gave their lives to Christ and we launched a new small group. Let me tell you everything...",
+        fr:"Ce fut un mois de nombreux mouvements. Nous avons eu notre premier événement d'évangélisme ouvert, deux étudiants ont donné leur vie à Christ...",
+        ko:"많은 움직임이 있었던 한 달이었습니다. 첫 번째 공개 전도 행사를 가졌고, 두 학생이 그리스도께 삶을 드렸으며, 새로운 소그룹을 시작했습니다..."
+      },
+      body:{
+        es:`<p>Abril fue un mes lleno. Te cuento lo más importante:</p>
+<p><em>Evento de evangelismo abierto:</em> Organizamos una mesa en el campus de la Central con preguntas difíciles escritas en papeles — "¿Existe Dios?", "¿Por qué hay sufrimiento?", "¿Qué pasa después de la muerte?" Vinieron más de 40 estudiantes. Hubo conversaciones largas, honestas, a veces incómodas. Exactamente lo que queremos.</p>
+<p><em>Dos vidas entregadas:</em> Carlos y Valentina. Los dos llegaron buscando algo diferente y encontraron a Jesús. Están en un grupo pequeño ahora, creciendo.</p>
+<p><em>Nuevo grupo pequeño:</em> Lanzamos un grupo nuevo los martes. Ya somos 11. Estudiamos Marcos y nos hacemos preguntas difíciles.</p>
+<p>El campus está vivo. Hay hambre espiritual genuina entre los universitarios de Ecuador. <em>Su apoyo hace que yo pueda estar ahí para cuando eso sucede.</em></p>`,
+        en:`<p>April was a full month. Here's what happened:</p>
+<p><em>Open evangelism event:</em> We set up a table on campus with difficult questions — "Does God exist?", "Why is there suffering?", "What happens after death?" Over 40 students came. Long, honest conversations.</p>
+<p><em>Two lives surrendered:</em> Carlos and Valentina found Jesus. They're in a small group now, growing.</p>
+<p><em>New small group:</em> We launched a Tuesday group. 11 members already. We study Mark and ask hard questions.</p>
+<p>The campus is alive. There is genuine spiritual hunger among Ecuador's university students. <em>Your support keeps me there when it happens.</em></p>`,
+        fr:`<p>Avril a été un mois plein. Nous avons organisé un événement d'évangélisme ouvert, deux étudiants ont donné leur vie à Christ, et nous avons lancé un nouveau groupe.</p>
+<p>Le campus est vivant. Il y a une vraie faim spirituelle parmi les universitaires d'Équateur. <em>Votre soutien me permet d'être là quand cela se produit.</em></p>`,
+        ko:`<p>4월은 꽉 찬 한 달이었습니다. 공개 전도 행사를 개최했고, 카를로스와 발렌티나가 예수님을 만났으며, 화요일 소그룹을 시작했습니다 (11명).</p>
+<p>캠퍼스는 살아있습니다. 에콰도르 대학생들 사이에 진정한 영적 갈망이 있습니다. <em>여러분의 지원이 제가 그 자리에 있을 수 있게 합니다.</em></p>`
+      },
+      reactions:{heart:31, surprised:15, pray:28},
+      comments:[
+        {name:"Tía Carmen","text":"¡Qué alegría Belén! Dios sigue obrando. Te amamos mucho ❤️",date:"2025-05-04"}
+      ]
+    },
+    {
+      id:4,
+      date:"2025-04-18",
+      category:"reflexion",
+      image:"img/12.jpg",
+      title:{
+        es:"Lo que aprendí de una estudiante musulmana",
+        en:"What I learned from a Muslim student",
+        fr:"Ce que j'ai appris d'une étudiante musulmane",
+        ko:"무슬림 학생에게서 배운 것"
+      },
+      excerpt:{
+        es:"Zara llegó al grupo preguntando. Decía que venía a 'ver qué había'. Me cambió más de lo que yo la cambié a ella. Hay cosas que solo alguien de afuera puede ver con claridad...",
+        en:"Zara came to the group asking questions. She said she came to 'see what was here'. She changed me more than I changed her. Some things only an outsider can see clearly...",
+        fr:"Zara est venue au groupe pour poser des questions. Elle a dit qu'elle venait pour 'voir ce qu'il y avait'. Elle m'a plus changée que je ne l'ai changée...",
+        ko:"자라는 질문하며 그룹에 왔습니다. '뭐가 있나 보러' 왔다고 했습니다. 그녀가 저를 바꾼 것이 제가 그녀를 바꾼 것보다 더 많습니다..."
+      },
+      body:{
+        es:`<p>Zara llegó al grupo de estudio bíblico preguntando. Era estudiante de intercambio, venía de Marruecos, y su fe era el islam. Me dijo directamente: "Vine a ver qué tienen ustedes."</p>
+<p>Las primeras sesiones fueron interesantes. Zara hacía las preguntas que nadie en el grupo se atrevía a hacer. ¿Por qué el sufrimiento si Dios es bueno? ¿Cómo puede Dios ser tres y uno al mismo tiempo? ¿No es la fe cristiana solo cultura occidental?</p>
+<p>Esas preguntas me obligaron a pensar más profundo, a ir a las raíces. Y me di cuenta de algo: <em>la fe que no puede ser cuestionada no ha sido realmente encontrada.</em></p>
+<div class="verse-pull">"Siempre listos para responder a todo el que les pida razón de la esperanza que hay en ustedes."<cite>1 Pedro 3:15</cite></div>
+<p>Zara terminó regresando a Marruecos. No "aceptó a Cristo" en el sentido tradicional. Pero sé que algo cambió en ella. Y en mí. Me recordó que el evangelio es para todos y que el amor no tiene condiciones.</p>`,
+        en:`<p>Zara came to the Bible study group asking questions. She was an exchange student from Morocco, her faith was Islam. She told me directly: "I came to see what you have."</p>
+<p>Her questions forced me to think deeper. And I realized something: <em>faith that cannot be questioned has not really been found.</em></p>
+<div class="verse-pull">"Always be prepared to give an answer to everyone who asks you to give the reason for the hope that you have."<cite>1 Peter 3:15</cite></div>
+<p>Zara returned to Morocco. Something changed in her. And in me. She reminded me that the gospel is for everyone and that love has no conditions.</p>`,
+        fr:`<p>Zara est venue au groupe d'étude biblique pour poser des questions. Elle était étudiante d'échange du Maroc. Ses questions m'ont forcée à penser plus profondément.</p>
+<div class="verse-pull">"Soyez toujours prêts à vous défendre devant quiconque vous demande raison de l'espérance qui est en vous."<cite>1 Pierre 3:15</cite></div>
+<p><em>Une foi qui ne peut pas être questionnée n'a pas vraiment été trouvée.</em> Zara m'a rappelé que l'évangile est pour tous.</p>`,
+        ko:`<p>자라는 모로코에서 온 교환학생으로, 이슬람 신자였습니다. 그녀의 질문들이 저를 더 깊이 생각하게 했습니다.</p>
+<div class="verse-pull">"너희 속에 있는 소망에 관한 이유를 묻는 자에게는 대답할 것을 항상 준비하되"<cite>베드로전서 3:15</cite></div>
+<p><em>질문받을 수 없는 믿음은 정말로 발견된 것이 아닙니다.</em> 자라는 복음이 모두를 위한 것임을 상기시켜 주었습니다.</p>`
+      },
+      reactions:{heart:19, surprised:22, pray:14},
+      comments:[]
+    }
+  ];
+  localStorage.setItem('belen_posts', JSON.stringify(posts));
+}
+
+// ===== STATE =====
+let currentLang = localStorage.getItem('belen_lang') || 'es';
+let currentFilter = 'all';
+let currentPostId = null;
+
+// ===== LANG SYSTEM =====
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('belen_lang', lang);
+  document.querySelector('#lang-dropdown').classList.remove('open');
+  document.querySelectorAll('.lang-opt').forEach(o => {
+    o.classList.toggle('active', o.textContent.includes(lang === 'es' ? '🇪🇨' : lang === 'en' ? '🇺🇸' : lang === 'fr' ? '🇫🇷' : '🇰🇷'));
+  });
+  const icons = {es:'🇪🇨', en:'🇺🇸', fr:'🇫🇷', ko:'🇰🇷'};
+  const labels = {es:'ES', en:'EN', fr:'FR', ko:'한'};
+  document.getElementById('current-lang-icon').textContent = icons[lang];
+  document.getElementById('current-lang-label').textContent = labels[lang];
+  updateTranslations();
+  renderPosts();
+  if(currentPostId) updateModalLang(currentPostId);
+}
+
+function toggleLang(e) {
+  e.stopPropagation();
+  document.getElementById('lang-dropdown').classList.toggle('open');
+}
+document.addEventListener('click', () => document.getElementById('lang-dropdown').classList.remove('open'));
+
+function t(key) { return T[currentLang][key] || T['es'][key] || key; }
+
+function updateTranslations() {
+  document.querySelectorAll('[data-t]').forEach(el => {
+    try {
+      const map = JSON.parse(el.getAttribute('data-t'));
+      el.innerHTML = map[currentLang] || map['es'] || '';
+    } catch(e){}
+  });
+  // update filter chips text
+  updateNavText();
+}
+
+function updateNavText() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const keys = ['navAll','navTestimony','navPrayer','navUpdates','navReflections'];
+  navLinks.forEach((el,i) => { if(keys[i]) el.textContent = t(keys[i]); });
+  document.getElementById('sub-title').textContent = t('subTitle');
+  document.getElementById('sub-desc').textContent = t('subDesc');
+  document.getElementById('sub-note').textContent = t('subNote');
+  document.getElementById('sub-btn').textContent = t('subBtn');
+  document.getElementById('sub-name').placeholder = t('subNamePh');
+  document.getElementById('sub-email').placeholder = t('subEmailPh');
+  document.getElementById('comments-title-txt').textContent = t('commentsTitle');
+  document.getElementById('comment-text').placeholder = t('commentPlaceholder');
+  document.getElementById('comment-name').placeholder = t('namePlaceholder');
+  document.getElementById('comment-btn').textContent = t('submitComment');
+}
+
+// ===== FILTER =====
+function filterPosts(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.filter === cat);
+  });
+  document.querySelectorAll('.nav-link').forEach((c,i) => {
+    const cats = ['all','testimonio','oracion','update','reflexion'];
+    c.classList.toggle('active', cats[i] === cat);
+  });
+  renderPosts();
+}
+
+// ===== RENDER POSTS =====
+function renderPosts() {
+  const grid = document.getElementById('posts-grid');
+  const empty = document.getElementById('empty-state');
+  const filtered = posts.filter(p => currentFilter === 'all' || p.category === currentFilter)
+    .sort((a,b) => new Date(b.date) - new Date(a.date));
+
+  if(filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    empty.querySelector('p').textContent = t('noPostsMsg');
+    return;
+  }
+  empty.style.display = 'none';
+
+  const badgeMap = {
+    testimonio:`badge-testimonio`,
+    oracion:`badge-oracion`,
+    update:`badge-update`,
+    reflexion:`badge-reflexion`
+  };
+  const badgeLabel = {
+    testimonio: t('badgeTestimonio'),
+    oracion: t('badgeOracion'),
+    update: t('badgeUpdate'),
+    reflexion: t('badgeReflexion')
+  };
+
+  grid.innerHTML = filtered.map(p => {
+    const total = (p.reactions.heart||0) + (p.reactions.surprised||0) + (p.reactions.pray||0);
+    const dateStr = new Date(p.date+'T00:00:00').toLocaleDateString(
+      currentLang === 'ko' ? 'ko-KR' : currentLang === 'fr' ? 'fr-FR' : currentLang === 'en' ? 'en-US' : 'es-EC',
+      {day:'numeric', month:'long', year:'numeric'}
+    );
+    return `<div class="post-card" onclick="openPost(${p.id})">
+      <div class="post-img">
+        <img src="${p.image}" alt="${p.title[currentLang]||p.title.es}" loading="lazy">
+        <span class="post-type-badge ${badgeMap[p.category]}">${badgeLabel[p.category]}</span>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span>${dateStr}</span>
+          <span class="dot"></span>
+          <span>${total} reacciones</span>
+        </div>
+        <h3 class="post-title serif">${p.title[currentLang]||p.title.es}</h3>
+        <p class="post-excerpt">${p.excerpt[currentLang]||p.excerpt.es}</p>
+        <div class="post-footer">
+          <div class="reactions">
+            <button class="react-btn" onclick="event.stopPropagation();reactPost(${p.id},'pray')">🙏 ${p.reactions.pray||0}</button>
+            <button class="react-btn" onclick="event.stopPropagation();reactPost(${p.id},'surprised')">✨ ${p.reactions.surprised||0}</button>
+            <button class="react-btn" onclick="event.stopPropagation();reactPost(${p.id},'heart')">❤️ ${p.reactions.heart||0}</button>
+          </div>
+          <span class="read-more">${t('readMore')}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== REACTIONS =====
+function reactPost(id, type) {
+  const p = posts.find(x => x.id === id);
+  if(!p) return;
+  p.reactions[type] = (p.reactions[type]||0) + 1;
+  localStorage.setItem('belen_posts', JSON.stringify(posts));
+  renderPosts();
+  showToast(t('toastReact'));
+  // Send notification to Belén via mailto
+  const subject = encodeURIComponent(`Reacción en tu blog: ${p.title.es}`);
+  const body = encodeURIComponent(`Alguien reaccionó con ${type} a tu publicación: "${p.title.es}"`);
+  // silent notification - no popup
+}
+
+// ===== OPEN POST MODAL =====
+function openPost(id) {
+  const p = posts.find(x => x.id === id);
+  if(!p) return;
+  currentPostId = id;
+  updateModalLang(id);
+  document.getElementById('post-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function updateModalLang(id) {
+  const p = posts.find(x => x.id === id);
+  if(!p) return;
+
+  // cover
+  document.getElementById('modal-cover').innerHTML = `<img src="${p.image}" alt="${p.title[currentLang]||p.title.es}">`;
+
+  // eyebrow
+  const badgeClasses = {testimonio:'badge-testimonio',oracion:'badge-oracion',update:'badge-update',reflexion:'badge-reflexion'};
+  const badgeLabels = {testimonio:t('badgeTestimonio'),oracion:t('badgeOracion'),update:t('badgeUpdate'),reflexion:t('badgeReflexion')};
+  const dateStr = new Date(p.date+'T00:00:00').toLocaleDateString(
+    currentLang==='ko'?'ko-KR':currentLang==='fr'?'fr-FR':currentLang==='en'?'en-US':'es-EC',
+    {day:'numeric',month:'long',year:'numeric'}
+  );
+  document.getElementById('modal-eyebrow').innerHTML = `
+    <span class="post-type-badge ${badgeClasses[p.category]}">${badgeLabels[p.category]}</span>
+    <span style="font-size:13px;color:var(--ink-3)">${dateStr}</span>
+    <span style="font-size:13px;color:var(--ink-3)">· ${t('by')}</span>`;
+
+  document.getElementById('modal-title').textContent = p.title[currentLang]||p.title.es;
+  document.getElementById('modal-body').innerHTML = p.body[currentLang]||p.body.es;
+
+  // reactions
+  document.getElementById('modal-reactions').innerHTML = `
+    <button class="react-btn" onclick="reactPost(${p.id},'pray')">🙏 ${p.reactions.pray||0} ${t('reactions')[0].split(' ')[1]||'Orando'}</button>
+    <button class="react-btn" onclick="reactPost(${p.id},'surprised')">✨ ${p.reactions.surprised||0} ${t('reactions')[1].split(' ')[1]||'Sorprende'}</button>
+    <button class="react-btn" onclick="reactPost(${p.id},'heart')">❤️ ${p.reactions.heart||0} ${t('reactions')[2].split(' ')[1]||'Mueve'}</button>`;
+
+  // comments title
+  document.getElementById('comments-title-txt').textContent = t('commentsTitle');
+  document.getElementById('comment-text').placeholder = t('commentPlaceholder');
+  document.getElementById('comment-name').placeholder = t('namePlaceholder');
+  document.getElementById('comment-btn').textContent = t('submitComment');
+
+  // render comments
+  renderComments(p);
+}
+
+function renderComments(p) {
+  const list = document.getElementById('comment-list');
+  if(!p.comments || p.comments.length === 0) {
+    list.innerHTML = '';
+    return;
+  }
+  list.innerHTML = p.comments.map(c => `
+    <div class="comment-item">
+      <div class="cn">${c.name}</div>
+      <div class="ct">${c.text}</div>
+      <div class="cd">${c.date||''}</div>
+    </div>
+  `).join('');
+}
+
+function closePostModal(e) {
+  if(e.target === document.getElementById('post-modal')) closePostModalDirect();
+}
+function closePostModalDirect() {
+  document.getElementById('post-modal').classList.remove('open');
+  document.body.style.overflow = '';
+  currentPostId = null;
+}
+
+// ===== COMMENT =====
+function submitComment() {
+  const name = document.getElementById('comment-name').value.trim();
+  const text = document.getElementById('comment-text').value.trim();
+  if(!name || !text) return;
+  if(!currentPostId) return;
+
+  const p = posts.find(x => x.id === currentPostId);
+  if(!p) return;
+  const today = new Date().toISOString().split('T')[0];
+  p.comments.push({name, text, date: today});
+  localStorage.setItem('belen_posts', JSON.stringify(posts));
+  document.getElementById('comment-name').value = '';
+  document.getElementById('comment-text').value = '';
+  renderComments(p);
+  showToast(t('toastComment'));
+
+  // Notify Belén by mailto
+  const subject = encodeURIComponent(`Nuevo comentario en tu blog: "${p.title.es}"`);
+  const body = encodeURIComponent(`${name} escribió:\n\n"${text}"\n\nEn la publicación: ${p.title.es}`);
+  window.open(`mailto:belen.chacon@cru.org?subject=${subject}&body=${body}`,'_blank');
+}
+
+// ===== SUBSCRIBE =====
+function openSubscribe() { document.getElementById('sub-modal').classList.add('open'); }
+function closeSubModal(e) { if(e.target===document.getElementById('sub-modal')) closeSubModalDirect(); }
+function closeSubModalDirect() { document.getElementById('sub-modal').classList.remove('open'); }
+
+function submitSubscribe() {
+  const name = document.getElementById('sub-name').value.trim();
+  const email = document.getElementById('sub-email').value.trim();
+  if(!name || !email) return;
+  closeSubModalDirect();
+  showToast(t('toastSubscribe'));
+
+  // Send email to Belén
+  const subject = encodeURIComponent('Nueva solicitud de suscripción al blog');
+  const body = encodeURIComponent(`Hola Belén,\n\n${name} quiere suscribirse a tu blog.\nCorreo: ${email}\n\nPuedes aceptarlos respondiendo este correo.`);
+  setTimeout(() => {
+    window.open(`mailto:belen.chacon@cru.org?subject=${subject}&body=${body}`,'_blank');
+  }, 500);
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ===== INIT =====
+setLang(currentLang);
+</script>
+</body>
+</html>

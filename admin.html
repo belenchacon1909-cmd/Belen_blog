@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · Blog Belén Chacón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#F2EADC;--paper-2:#EAE0CE;--card:#F7F1E6;
+  --ink:#231C15;--ink-2:#574B3C;--ink-3:#8C7E6B;
+  --line:rgba(35,28,21,0.13);--line-2:rgba(35,28,21,0.07);
+  --terra:#BD4528;--terra-deep:#9A3319;
+  --berry:#8A2A47;--gold:#A9772A;--teal:#2C645C;
+}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* LOGIN */
+.login-screen{
+  display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;
+}
+.login-box{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:48px;max-width:400px;width:100%;text-align:center;
+}
+.login-box h1{font-family:'Fraunces',serif;font-size:30px;font-weight:600;letter-spacing:-0.025em;margin-bottom:8px}
+.login-box h1 em{font-style:italic;color:var(--terra)}
+.login-box p{font-size:14px;color:var(--ink-3);margin-bottom:28px;line-height:1.6}
+.login-input{
+  width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--paper);font-family:'Hanken Grotesk',sans-serif;font-size:15px;
+  color:var(--ink);margin-bottom:12px;transition:border-color .18s;
+}
+.login-input:focus{outline:none;border-color:var(--terra)}
+.login-btn{
+  width:100%;background:var(--terra);color:var(--paper);font-size:15px;font-weight:700;
+  padding:13px;border-radius:40px;border:none;cursor:pointer;transition:.18s;
+}
+.login-btn:hover{background:var(--terra-deep)}
+.login-error{font-size:13px;color:var(--terra);margin-top:8px;display:none}
+
+/* MAIN ADMIN */
+.admin-wrap{max-width:900px;margin:0 auto;padding:40px 24px 80px}
+.admin-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:40px;flex-wrap:wrap;gap:16px;
+}
+.admin-title{font-family:'Fraunces',serif;font-size:28px;font-weight:600;letter-spacing:-0.025em}
+.admin-title em{font-style:italic;color:var(--terra)}
+.admin-nav-btns{display:flex;gap:10px}
+.btn-view{
+  background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;
+  padding:9px 18px;border-radius:30px;border:1.5px solid var(--line);cursor:pointer;
+  transition:.18s;
+}
+.btn-view:hover{border-color:var(--ink);color:var(--ink)}
+.btn-logout{
+  background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;
+  padding:9px 18px;border-radius:30px;border:none;cursor:pointer;transition:.18s;
+}
+.btn-logout:hover{background:var(--terra)}
+
+/* FORM */
+.form-section{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:32px;margin-bottom:32px;
+}
+.form-section h2{font-family:'Fraunces',serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-bottom:24px}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--paper);font-family:'Hanken Grotesk',sans-serif;font-size:15px;
+  color:var(--ink);transition:border-color .18s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--terra)}
+.form-textarea{resize:vertical;min-height:120px;line-height:1.65}
+.form-textarea.tall{min-height:200px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lang-tabs{display:flex;gap:6px;margin-bottom:14px}
+.lang-tab{
+  padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;
+  border:1.5px solid var(--line);background:transparent;color:var(--ink-3);cursor:pointer;transition:.18s;
+}
+.lang-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.hint{font-size:12px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+.img-preview{
+  width:100%;height:180px;border-radius:12px;border:2px dashed var(--line);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--paper-2);cursor:pointer;position:relative;overflow:hidden;
+  transition:border-color .18s;
+}
+.img-preview:hover{border-color:var(--terra)}
+.img-preview img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.img-preview .placeholder{text-align:center;color:var(--ink-3);font-size:14px}
+.img-preview .placeholder span{display:block;font-size:28px;margin-bottom:6px}
+.img-file{display:none}
+
+/* PUBLISH BTN */
+.publish-btn{
+  width:100%;background:var(--terra);color:var(--paper);font-size:16px;font-weight:700;
+  padding:15px;border-radius:40px;border:none;cursor:pointer;
+  transition:.18s;box-shadow:0 12px 26px -12px rgba(189,69,40,0.6);
+}
+.publish-btn:hover{background:var(--terra-deep)}
+.publish-btn:disabled{background:var(--ink-3);cursor:not-allowed;box-shadow:none}
+
+/* POSTS LIST */
+.posts-list-section{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;
+}
+.posts-list-section h2{font-family:'Fraunces',serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-bottom:24px}
+.admin-post-item{
+  display:flex;gap:16px;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line-2);
+}
+.admin-post-item:last-child{border-bottom:none}
+.admin-post-thumb{
+  width:72px;height:50px;border-radius:8px;overflow:hidden;background:var(--paper-2);flex-shrink:0;
+}
+.admin-post-thumb img{width:100%;height:100%;object-fit:cover}
+.admin-post-info{flex:1;min-width:0}
+.admin-post-title{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.admin-post-meta{font-size:12px;color:var(--ink-3);display:flex;gap:10px}
+.admin-post-actions{display:flex;gap:8px;flex-shrink:0}
+.btn-edit{
+  font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;
+  border:1.5px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;
+  transition:.18s;
+}
+.btn-edit:hover{border-color:var(--ink);color:var(--ink)}
+.btn-delete{
+  font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;
+  border:1.5px solid transparent;background:transparent;color:var(--terra);cursor:pointer;
+  transition:.18s;
+}
+.btn-delete:hover{border-color:var(--terra);background:rgba(189,69,40,0.08)}
+.badge-sm{
+  font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  padding:3px 8px;border-radius:20px;
+}
+.badge-testimonio{background:var(--berry);color:white}
+.badge-oracion{background:var(--teal);color:white}
+.badge-update{background:var(--gold);color:white}
+.badge-reflexion{background:var(--terra);color:white}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--ink);color:var(--paper);
+  padding:12px 24px;border-radius:40px;font-size:14px;font-weight:600;
+  box-shadow:0 20px 40px -20px rgba(35,28,21,0.5);z-index:999;transition:transform .3s;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){
+  .form-grid{grid-template-columns:1fr}
+  .admin-post-item{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <h1 class="serif">Admin · <em>Blog</em></h1>
+    <p>Panel de administración de Belén Chacón.<br>Solo para uso personal.</p>
+    <input class="login-input" id="login-pass" type="password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">Entrar →</button>
+    <p class="login-error" id="login-error">Contraseña incorrecta</p>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div style="display:none" id="admin-panel">
+<div class="admin-wrap">
+
+  <div class="admin-nav">
+    <h1 class="admin-title serif">Panel · <em>Blog</em></h1>
+    <div class="admin-nav-btns">
+      <button class="btn-view" onclick="window.open('index.html','_blank')">Ver blog →</button>
+      <button class="btn-logout" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+
+  <!-- NEW POST FORM -->
+  <div class="form-section" id="new-post-form">
+    <h2 class="serif" id="form-title">✦ Nueva publicación</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Categoría</label>
+        <select class="form-select" id="post-cat">
+          <option value="testimonio">Testimonio</option>
+          <option value="oracion">Oración / Prayer request</option>
+          <option value="update">Noticias / Update</option>
+          <option value="reflexion">Reflexión</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fecha</label>
+        <input class="form-input" id="post-date" type="date">
+      </div>
+    </div>
+
+    <!-- IMAGE UPLOAD -->
+    <div class="form-group">
+      <label class="form-label">Foto o imagen</label>
+      <div class="img-preview" id="img-preview-box" onclick="document.getElementById('img-file').click()">
+        <div class="placeholder"><span>📷</span>Toca para elegir imagen</div>
+      </div>
+      <input type="file" id="img-file" class="img-file" accept="image/*" onchange="handleImageUpload(event)">
+      <p class="hint">Se usará como imagen principal del post. JPG o PNG recomendado.</p>
+    </div>
+
+    <!-- TITLE PER LANGUAGE -->
+    <div class="form-group">
+      <label class="form-label">Título</label>
+      <div class="lang-tabs" id="title-tabs">
+        <button class="lang-tab active" onclick="switchTab('title','es',this)">🇪🇨 ES</button>
+        <button class="lang-tab" onclick="switchTab('title','en',this)">🇺🇸 EN</button>
+        <button class="lang-tab" onclick="switchTab('title','fr',this)">🇫🇷 FR</button>
+        <button class="lang-tab" onclick="switchTab('title','ko',this)">🇰🇷 KO</button>
+      </div>
+      <div class="tab-content active" id="title-es"><input class="form-input" id="title-es-val" placeholder="Título en español (requerido)"></div>
+      <div class="tab-content" id="title-en"><input class="form-input" id="title-en-val" placeholder="Title in English (optional)"></div>
+      <div class="tab-content" id="title-fr"><input class="form-input" id="title-fr-val" placeholder="Titre en français (optionnel)"></div>
+      <div class="tab-content" id="title-ko"><input class="form-input" id="title-ko-val" placeholder="한국어 제목 (선택사항)"></div>
+      <p class="hint">Solo español es requerido. Si dejas otro idioma vacío, se usará el español.</p>
+    </div>
+
+    <!-- EXCERPT PER LANGUAGE -->
+    <div class="form-group">
+      <label class="form-label">Resumen (para la tarjeta del blog)</label>
+      <div class="lang-tabs">
+        <button class="lang-tab active" onclick="switchTab('excerpt','es',this)">🇪🇨 ES</button>
+        <button class="lang-tab" onclick="switchTab('excerpt','en',this)">🇺🇸 EN</button>
+        <button class="lang-tab" onclick="switchTab('excerpt','fr',this)">🇫🇷 FR</button>
+        <button class="lang-tab" onclick="switchTab('excerpt','ko',this)">🇰🇷 KO</button>
+      </div>
+      <div class="tab-content active" id="excerpt-es"><textarea class="form-textarea" id="excerpt-es-val" placeholder="Breve resumen que aparece en la tarjeta (2-3 líneas)..."></textarea></div>
+      <div class="tab-content" id="excerpt-en"><textarea class="form-textarea" id="excerpt-en-val" placeholder="Short summary for the card..."></textarea></div>
+      <div class="tab-content" id="excerpt-fr"><textarea class="form-textarea" id="excerpt-fr-val" placeholder="Résumé court pour la carte..."></textarea></div>
+      <div class="tab-content" id="excerpt-ko"><textarea class="form-textarea" id="excerpt-ko-val" placeholder="카드용 요약..."></textarea></div>
+    </div>
+
+    <!-- BODY PER LANGUAGE -->
+    <div class="form-group">
+      <label class="form-label">Contenido completo</label>
+      <div class="lang-tabs">
+        <button class="lang-tab active" onclick="switchTab('body','es',this)">🇪🇨 ES</button>
+        <button class="lang-tab" onclick="switchTab('body','en',this)">🇺🇸 EN</button>
+        <button class="lang-tab" onclick="switchTab('body','fr',this)">🇫🇷 FR</button>
+        <button class="lang-tab" onclick="switchTab('body','ko',this)">🇰🇷 KO</button>
+      </div>
+      <div class="tab-content active" id="body-es"><textarea class="form-textarea tall" id="body-es-val" placeholder="Escribe aquí tu publicación completa en español...&#10;&#10;Para citar un versículo especial puedes usar:&#10;&lt;div class=&quot;verse-pull&quot;&gt;El versículo aquí&lt;cite&gt;Referencia&lt;/cite&gt;&lt;/div&gt;"></textarea></div>
+      <div class="tab-content" id="body-en"><textarea class="form-textarea tall" id="body-en-val" placeholder="Full content in English..."></textarea></div>
+      <div class="tab-content" id="body-fr"><textarea class="form-textarea tall" id="body-fr-val" placeholder="Contenu complet en français..."></textarea></div>
+      <div class="tab-content" id="body-ko"><textarea class="form-textarea tall" id="body-ko-val" placeholder="한국어 전체 내용..."></textarea></div>
+      <p class="hint">Puedes usar &lt;p&gt;...&lt;/p&gt; para párrafos y &lt;em&gt;texto&lt;/em&gt; para énfasis en cursiva.</p>
+    </div>
+
+    <button class="publish-btn" id="publish-btn" onclick="publishPost()">✦ Publicar →</button>
+  </div>
+
+  <!-- POSTS LIST -->
+  <div class="posts-list-section">
+    <h2 class="serif">Publicaciones existentes</h2>
+    <div id="admin-posts-list"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== AUTH =====
+// Simple password protection — change this to your preferred password
+const ADMIN_PASS = 'belen2025cru';
+
+function doLogin() {
+  const val = document.getElementById('login-pass').value;
+  if(val === ADMIN_PASS) {
+    sessionStorage.setItem('blog_admin','yes');
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    initAdmin();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('login-pass').value = '';
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('blog_admin');
+  location.reload();
+}
+
+// Check if already logged in
+if(sessionStorage.getItem('blog_admin') === 'yes') {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'block';
+}
+
+// ===== STATE =====
+let posts = JSON.parse(localStorage.getItem('belen_posts') || '[]');
+let editingId = null;
+let currentImageData = null;
+
+// Set today's date
+document.getElementById('post-date').value = new Date().toISOString().split('T')[0];
+
+function initAdmin() {
+  posts = JSON.parse(localStorage.getItem('belen_posts') || '[]');
+  renderAdminPosts();
+}
+
+// ===== TABS =====
+function switchTab(group, lang, btn) {
+  document.querySelectorAll(`#${group}-${lang}`).forEach(el => {});
+  const tabs = btn.closest('.form-group').querySelectorAll('.lang-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  // hide all tab contents in this group
+  btn.closest('.form-group').querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+  const target = document.getElementById(`${group}-${lang}`);
+  if(target) target.classList.add('active');
+}
+
+// ===== IMAGE =====
+function handleImageUpload(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    currentImageData = ev.target.result;
+    const box = document.getElementById('img-preview-box');
+    box.innerHTML = `<img src="${currentImageData}" alt="preview">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===== PUBLISH =====
+function publishPost() {
+  const titleEs = document.getElementById('title-es-val').value.trim();
+  if(!titleEs) { showToast('⚠️ El título en español es requerido'); return; }
+
+  const bodyEs = document.getElementById('body-es-val').value.trim();
+  if(!bodyEs) { showToast('⚠️ El contenido en español es requerido'); return; }
+
+  const category = document.getElementById('post-cat').value;
+  const date = document.getElementById('post-date').value;
+
+  const wrap = (html) => {
+    if(!html) return '';
+    // Auto-wrap paragraphs if not already wrapped
+    if(!html.includes('<p>')) {
+      return html.split('\n\n').filter(Boolean).map(p => `<p>${p.trim()}</p>`).join('\n');
+    }
+    return html;
+  };
+
+  let imgSrc = 'img/00.jpg';
+  if(currentImageData) {
+    // Save image to localStorage as data URI (simple approach)
+    const imgKey = `belen_img_${Date.now()}`;
+    try { localStorage.setItem(imgKey, currentImageData); imgSrc = `__local__${imgKey}`; } catch(e) {}
+  }
+
+  const newPost = {
+    id: editingId || Date.now(),
+    date: date || new Date().toISOString().split('T')[0],
+    category,
+    image: imgSrc,
+    title: {
+      es: titleEs,
+      en: document.getElementById('title-en-val').value.trim() || titleEs,
+      fr: document.getElementById('title-fr-val').value.trim() || titleEs,
+      ko: document.getElementById('title-ko-val').value.trim() || titleEs,
+    },
+    excerpt: {
+      es: document.getElementById('excerpt-es-val').value.trim(),
+      en: document.getElementById('excerpt-en-val').value.trim() || document.getElementById('excerpt-es-val').value.trim(),
+      fr: document.getElementById('excerpt-fr-val').value.trim() || document.getElementById('excerpt-es-val').value.trim(),
+      ko: document.getElementById('excerpt-ko-val').value.trim() || document.getElementById('excerpt-es-val').value.trim(),
+    },
+    body: {
+      es: wrap(document.getElementById('body-es-val').value.trim()),
+      en: wrap(document.getElementById('body-en-val').value.trim()) || wrap(document.getElementById('body-es-val').value.trim()),
+      fr: wrap(document.getElementById('body-fr-val').value.trim()) || wrap(document.getElementById('body-es-val').value.trim()),
+      ko: wrap(document.getElementById('body-ko-val').value.trim()) || wrap(document.getElementById('body-es-val').value.trim()),
+    },
+    reactions: {heart:0, surprised:0, pray:0},
+    comments: []
+  };
+
+  if(editingId) {
+    const idx = posts.findIndex(p => p.id === editingId);
+    if(idx > -1) {
+      newPost.reactions = posts[idx].reactions;
+      newPost.comments = posts[idx].comments;
+      posts[idx] = newPost;
+    }
+    editingId = null;
+    document.getElementById('form-title').textContent = '✦ Nueva publicación';
+    document.getElementById('publish-btn').textContent = '✦ Publicar →';
+  } else {
+    posts.unshift(newPost);
+  }
+
+  localStorage.setItem('belen_posts', JSON.stringify(posts));
+  resetForm();
+  renderAdminPosts();
+  showToast('✅ Publicación guardada con éxito!');
+}
+
+function resetForm() {
+  ['title','excerpt','body'].forEach(g => {
+    ['es','en','fr','ko'].forEach(l => {
+      const el = document.getElementById(`${g}-${l}-val`);
+      if(el) el.value = '';
+    });
+  });
+  document.getElementById('post-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('img-preview-box').innerHTML = '<div class="placeholder"><span>📷</span>Toca para elegir imagen</div>';
+  currentImageData = null;
+}
+
+// ===== RENDER ADMIN LIST =====
+function renderAdminPosts() {
+  const list = document.getElementById('admin-posts-list');
+  if(!posts.length) {
+    list.innerHTML = '<p style="color:var(--ink-3);font-size:14px;text-align:center;padding:20px 0">No hay publicaciones aún. ¡Crea la primera!</p>';
+    return;
+  }
+
+  const sorted = [...posts].sort((a,b) => new Date(b.date) - new Date(a.date));
+  list.innerHTML = sorted.map(p => {
+    const imgSrc = p.image.startsWith('__local__') ? (localStorage.getItem(p.image.replace('__local__',''))||'img/00.jpg') : p.image;
+    const badgeClass = {testimonio:'badge-testimonio',oracion:'badge-oracion',update:'badge-update',reflexion:'badge-reflexion'}[p.category]||'';
+    const badgeLabel = {testimonio:'Testimonio',oracion:'Oración',update:'Noticias',reflexion:'Reflexión'}[p.category]||p.category;
+    const total = (p.reactions?.heart||0)+(p.reactions?.surprised||0)+(p.reactions?.pray||0);
+    return `<div class="admin-post-item">
+      <div class="admin-post-thumb"><img src="${imgSrc}" alt="" onerror="this.src='img/00.jpg'"></div>
+      <div class="admin-post-info">
+        <div class="admin-post-title">${p.title?.es||'Sin título'}</div>
+        <div class="admin-post-meta">
+          <span class="badge-sm ${badgeClass}">${badgeLabel}</span>
+          <span>${p.date||''}</span>
+          <span>🙏 ${total} · 💬 ${p.comments?.length||0}</span>
+        </div>
+      </div>
+      <div class="admin-post-actions">
+        <button class="btn-edit" onclick="editPost(${p.id})">Editar</button>
+        <button class="btn-delete" onclick="deletePost(${p.id})">Eliminar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function editPost(id) {
+  const p = posts.find(x => x.id === id);
+  if(!p) return;
+  editingId = id;
+  document.getElementById('form-title').textContent = '✎ Editando publicación';
+  document.getElementById('publish-btn').textContent = '✦ Guardar cambios →';
+  document.getElementById('post-cat').value = p.category;
+  document.getElementById('post-date').value = p.date;
+  document.getElementById('title-es-val').value = p.title?.es||'';
+  document.getElementById('title-en-val').value = p.title?.en||'';
+  document.getElementById('title-fr-val').value = p.title?.fr||'';
+  document.getElementById('title-ko-val').value = p.title?.ko||'';
+  document.getElementById('excerpt-es-val').value = p.excerpt?.es||'';
+  document.getElementById('excerpt-en-val').value = p.excerpt?.en||'';
+  document.getElementById('excerpt-fr-val').value = p.excerpt?.fr||'';
+  document.getElementById('excerpt-ko-val').value = p.excerpt?.ko||'';
+  // Strip HTML for editing
+  const stripHtml = h => h ? h.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>') : '';
+  document.getElementById('body-es-val').value = p.body?.es||'';
+  document.getElementById('body-en-val').value = p.body?.en||'';
+  document.getElementById('body-fr-val').value = p.body?.fr||'';
+  document.getElementById('body-ko-val').value = p.body?.ko||'';
+
+  const imgSrc = p.image.startsWith('__local__') ? (localStorage.getItem(p.image.replace('__local__',''))||'') : p.image;
+  if(imgSrc) document.getElementById('img-preview-box').innerHTML = `<img src="${imgSrc}" alt="preview">`;
+
+  document.getElementById('new-post-form').scrollIntoView({behavior:'smooth'});
+  showToast('Editando publicación...');
+}
+
+function deletePost(id) {
+  if(!confirm('¿Eliminar esta publicación? No se puede deshacer.')) return;
+  posts = posts.filter(p => p.id !== id);
+  localStorage.setItem('belen_posts', JSON.stringify(posts));
+  renderAdminPosts();
+  showToast('🗑 Publicación eliminada');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Init if already logged in
+if(sessionStorage.getItem('blog_admin') === 'yes') initAdmin();
+</script>
+</body>
+</html>
